@@ -67,6 +67,8 @@ def park_soldiers(ui, vp, sim, labels) -> None:
         spots = [("midtop", (x, y + 28))] + around(x, y, 18, "below")
         labels.add(5, (cluster_width(ui, items), 18), spots,
                    lambda rect, items=items: paint_cluster(ui, labels, items, rect))
+    for (x, y), members in groups(vp, sim, False).items():
+        labels.reserve((x, y), cluster_width(ui, cluster_items(members)) + 4, 20)
 
 
 def draw_travelling(ui, vp, sim, labels) -> None:
