@@ -28,3 +28,9 @@ Thumbs.db
 
 # Tests
 .pytest_cache/
+
+# Media & Recordings
+videos/
+*.mp4
+*.avi
+
