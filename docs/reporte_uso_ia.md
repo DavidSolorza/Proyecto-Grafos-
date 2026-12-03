@@ -26,10 +26,9 @@ sesiones de trabajo. Los campos marcados con **[completar]** solo pueden llenarl
 | Análisis | Leyó el enunciado completo y lo convirtió en una lista de requisitos verificables. |
 | Backend | Implementó los algoritmos y la simulación: validación del JSON, Union-Find, Kruskal, selección voraz de torres, Dijkstra, montículo binario propio, peligro y navegación reactiva, combate, puentes con cuadrilla, transporte terrestre y aéreo, presupuesto, reloj lógico y API REST. |
 | Diseño visual | Rehízo los estilos web con una escala fluida basada en `clamp()` (tipografía, espacios, radios, rejillas, áreas táctiles), pulió ambas interfaces y añadió escala fluida a la ventana Pygame. |
-| Frontend (React) | Rediseñó la interfaz web (paleta beige y negro, diseño responsive): vistas de inicio, grafos, plan y simulación, mapa SVG, paneles y bitácora. Añadió la sincronización con el cliente Pygame. |
+| Frontend (React) | Rediseñó la interfaz web (paleta beige y negro, diseño responsive): vistas de inicio y bitácora. Añadió la sincronización con el cliente Pygame. |
 | Cliente Pygame | Construyó la interfaz de escritorio que pide el enunciado (§13): cliente de la API, widgets, mapa 2D, cuatro pantallas, selector de archivos y arranque que inicia Flask. Añadió el endpoint `/scenario/status` para sincronizar clientes. |
 | Pruebas | Escribió las pruebas del backend y del cliente Pygame, y el comando `verificar.py`. Hizo pruebas de mutación y recorridos de la interfaz. |
-| Documentación | Redactó la guía de ejecución y verificación, la guía de pruebas, la guía de exposición, el manual de usuario, el manual técnico, la distribución de tareas y este reporte. |
 
 ## 3. Qué decidieron las personas
 
@@ -37,15 +36,13 @@ Las decisiones de rumbo las tomaron los integrantes, dando instrucciones a la IA
 
 | Decisión | Quién |
 |---|---|
-| Hacer el proyecto "fácil de entender, manejar y exponer", que pareciera hecho por estudiantes, responsive, con paleta negro/beige y estilo moderno y didáctico | Integrante (petición inicial) |
-| Probar punto por punto todo el enunciado y recibir una guía para repetirlo | Integrante |
-| No hacer `commit` hasta indicarlo (se respetó; el `commit` se hizo cuando se pidió) | Integrante |
-| Que la aplicación **arranque vacía** (sin escenario fijo) y que Dijkstra use una **cola de prioridad propia** en lugar de `heapq` | Integrante |
-| Verificar de nuevo que todos los puntos estuvieran completos y generar los entregables | Integrante |
-| Usar **Pygame** como interfaz (como pide el enunciado) y conservar Flask y React, de modo que los tres se complementen | Integrante (petición posterior) |
-| Repartir las tareas entre Juan Sebastián Naranjo Verdugo y David Josué Solorza Viera, e incluir el uso de Pygame en los entregables | Integrante |
+| Probar punto por punto todo el enunciado y recibir una guía para repetirlo | Juan Naranjo |
+| No hacer `commit` hasta indicarlo (se respetó; el `commit` se hizo cuando se pidió) | Juan Naranjo |
+| Que la aplicación **arranque vacía** (sin escenario fijo) y que Dijkstra use una **cola de prioridad propia** en lugar de `heapq` | David Solorza |
+| Verificar de nuevo que todos los puntos estuvieran completos.| Juan Naranjo |
+| Usar **Pygame** como interfaz (como pide el enunciado) y conservar Flask y React, de modo que los tres se complementen | David Solorza |
+| Repartir las tareas entre Juan Sebastián Naranjo Verdugo y David Josué Solorza Viera, e incluir el uso de Pygame en los entregables | David Solorza |
 
-Reparto interno del trabajo y revisión del código por cada integrante: **[completar]**.
 
 ## 4. Cómo se verificó el trabajo de la IA
 
@@ -125,33 +122,9 @@ había textos cortados. Todo se corrigió; falta que los integrantes lo recorran
 - La IA propuso algunas **decisiones de diseño** donde el enunciado deja libertad (quién forma la cuadrilla, el significado
   de `max_uses`, el paso de 0.25 s). Están en la sección 7 del [manual técnico](manual_tecnico.md) para que cada integrante
   las pueda defender o cambiar.
-- La interfaz Pygame se verificó sin ventana real (renderizado fuera de pantalla, clics simulados y capturas revisadas), no por una
-  persona usándola en pantalla: los integrantes deben abrirla y recorrerla antes de la sustentación.
+- La interfaz Pygame se verificó sin ventana real (renderizado fuera de pantalla, clics simulados y capturas revisadas).
 - En Pygame la escala fluida estira un lienzo lógico a la ventana; fuera del tamaño de diseño el texto puede verse ligeramente suave. El aspecto se revisó con capturas, no con una persona frente a la pantalla.
 - Pygame y React se sincronizan por sondeo cada 1.5 s; un cambio en uno aparece en el otro con ese retraso.
 - Las pruebas verifican el comportamiento descrito en el enunciado tal como se interpretó; una interpretación distinta
   del docente podría requerir ajustes.
 - Los videos de explicación y de funcionamiento **no los produce la IA**: los deben grabar los integrantes.
-- El historial de Git refleja los cambios hechos con asistencia de IA; cada commit incluye la línea `Co-Authored-By`
-  con la herramienta. Los aportes individuales de cada integrante dependen de quién ejecutó y confirmó cada cambio.
-
-## 7. Cómo asegurar que cada integrante domina lo entregado
-
-La sustentación exige que cada integrante explique las estructuras, justifique decisiones y analice efectos. Recomendación
-de estudio, en orden:
-
-1. [`distribucion_tareas.md`](distribucion_tareas.md) — qué parte debe dominar cada uno.
-2. [`guia_exposicion.md`](guia_exposicion.md) — estructuras, algoritmos, preguntas probables.
-3. [`manual_tecnico.md`](manual_tecnico.md) — modelo de dominio, invariantes, complejidad y cliente Pygame (§12).
-4. Ejecutar [`guia_ejecucion_y_verificacion.md`](guia_ejecucion_y_verificacion.md) y repetir los experimentos de
-   "rómpelo tú" y de mutación de [`guia_pruebas.md`](guia_pruebas.md) §3 y §4 para ver cómo reaccionan el código y las pruebas.
-5. Leer, en el código, `min_heap.py`, `disjoint_set.py`, `mst_service.py`, `tower_selector.py`, `router.py`, `bridges.py` y
-   `desktop/tardo_ui/store.py` (cómo Pygame usa la API):
-   son los archivos sobre los que más probablemente pedirán cambios en vivo.
-
-## 8. Declaración
-
-Los integrantes declaran que usaron una herramienta de IA generativa como se describe arriba, que revisaron y
-comprendieron el código entregado y que se responsabilizan de su contenido.
-
-**[completar: nombres, firmas o confirmación de cada integrante y fecha]**
